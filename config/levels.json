@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "levels": [
+    {
+      "id": 1,
+      "name": "林间初投",
+      "subtitle": "晨曦林间",
+      "description": "从林间邮局出发，熟悉装载、上下两条航线与失落信件的回收。满载很吃力，必要时就在邮局补装。",
+      "time_limit": 180,
+      "world": [3200, 1080],
+      "post_office": { "x": 60, "y": 840, "w": 180, "h": 200 },
+      "bird_spawn": { "x": 140, "y": 980 },
+      "mailboxes": [
+        { "address": "A", "hint": "下层近端 · 林间木屋", "x": 760, "y": 1004, "w": 48, "h": 36 },
+        { "address": "B", "hint": "上层中段 · 高台信箱", "x": 1466, "y": 364, "w": 48, "h": 36 },
+        { "address": "C", "hint": "右侧开阔地 · 高处平台", "x": 2866, "y": 744, "w": 48, "h": 36 }
+      ],
+      "letters": [
+        { "id": "A", "address": "A" },
+        { "id": "B", "address": "B" },
+        { "id": "C", "address": "C" }
+      ],
+      "wind_sources": [
+        { "x": 1000, "y": 600, "radius": 36 }
+      ],
+      "wind_fields": [
+        { "x": 920, "y": 480, "w": 160, "h": 240 }
+      ],
+      "recovery_points": [
+        { "id": "r1", "x": 300, "y": 1040 },
+        { "id": "r2", "x": 2300, "y": 1040 }
+      ],
+      "obstacles": [
+        { "id": "o1", "x": 420, "y": 0, "w": 120, "h": 260, "safe_top": false, "recovery_point": "r1" },
+        { "id": "o2", "x": 700, "y": 660, "w": 140, "h": 200, "safe_top": false, "recovery_point": "r1" },
+        { "id": "o3", "x": 520, "y": 820, "w": 160, "h": 24, "safe_top": true, "recovery_point": "r1" },
+        { "id": "o4", "x": 1380, "y": 400, "w": 220, "h": 24, "safe_top": true, "recovery_point": "r1" },
+        { "id": "o5", "x": 1640, "y": 0, "w": 260, "h": 310, "safe_top": false, "recovery_point": "r1" },
+        { "id": "o6", "x": 1640, "y": 430, "w": 260, "h": 24, "safe_top": true, "recovery_point": "r1" },
+        { "id": "o7", "x": 2200, "y": 0, "w": 100, "h": 240, "safe_top": false, "recovery_point": "r2" },
+        { "id": "o8", "x": 2450, "y": 900, "w": 120, "h": 140, "safe_top": false, "recovery_point": "r2" },
+        { "id": "o9", "x": 2780, "y": 780, "w": 220, "h": 24, "safe_top": true, "recovery_point": "r2" }
+      ],
+      "narrow_zones": [
+        { "x": 1640, "y": 310, "w": 260, "h": 120 }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "峡谷借风",
+      "subtitle": "青山古镇峡谷",
+      "description": "上层捷径只有一百二十像素高，下层远路却风源充足。收风、改道或减载，哪条路更划算？",
+      "time_limit": 180,
+      "world": [3200, 1080],
+      "post_office": { "x": 60, "y": 840, "w": 180, "h": 200 },
+      "bird_spawn": { "x": 140, "y": 980 },
+      "mailboxes": [
+        { "address": "A", "hint": "下层中段 · 古镇门廊", "x": 1320, "y": 1004, "w": 48, "h": 36 },
+        { "address": "B", "hint": "峡谷高处 · 观景台", "x": 2520, "y": 364, "w": 48, "h": 36 },
+        { "address": "C", "hint": "下层远端 · 石桥驿", "x": 2900, "y": 1004, "w": 48, "h": 36 }
+      ],
+      "letters": [
+        { "id": "A", "address": "A" },
+        { "id": "B", "address": "B" },
+        { "id": "C", "address": "C" }
+      ],
+      "wind_sources": [
+        { "x": 900, "y": 700, "radius": 36 },
+        { "x": 1750, "y": 720, "radius": 36 }
+      ],
+      "wind_fields": [
+        { "x": 820, "y": 580, "w": 160, "h": 240 },
+        { "x": 1670, "y": 600, "w": 160, "h": 240 }
+      ],
+      "recovery_points": [
+        { "id": "r1", "x": 320, "y": 1040 },
+        { "id": "r2", "x": 2150, "y": 1040 }
+      ],
+      "obstacles": [
+        { "id": "o1", "x": 760, "y": 0, "w": 90, "h": 220, "safe_top": false, "recovery_point": "r1" },
+        { "id": "o2", "x": 1150, "y": 900, "w": 120, "h": 140, "safe_top": false, "recovery_point": "r2" },
+        { "id": "o3", "x": 1300, "y": 0, "w": 760, "h": 280, "safe_top": false, "recovery_point": "r1" },
+        { "id": "o4", "x": 1300, "y": 400, "w": 760, "h": 24, "safe_top": true, "recovery_point": "r1" },
+        { "id": "o5", "x": 740, "y": 860, "w": 160, "h": 24, "safe_top": true, "recovery_point": "r1" },
+        { "id": "o6", "x": 1950, "y": 880, "w": 160, "h": 24, "safe_top": true, "recovery_point": "r2" },
+        { "id": "o7", "x": 2430, "y": 400, "w": 180, "h": 24, "safe_top": true, "recovery_point": "r2" },
+        { "id": "o8", "x": 2250, "y": 900, "w": 120, "h": 140, "safe_top": false, "recovery_point": "r2" },
+        { "id": "o9", "x": 2700, "y": 0, "w": 100, "h": 240, "safe_top": false, "recovery_point": "r2" }
+      ],
+      "narrow_zones": [
+        { "x": 1300, "y": 280, "w": 760, "h": 120 }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "山顶急件",
+      "subtitle": "暮色灯塔悬崖",
+      "description": "三封信分布在三个高度。先送哪一封、什么时候返航补装，都会改变最后能不能赶上落日。",
+      "time_limit": 180,
+      "world": [3200, 1080],
+      "post_office": { "x": 60, "y": 840, "w": 180, "h": 200 },
+      "bird_spawn": { "x": 140, "y": 980 },
+      "mailboxes": [
+        { "address": "A", "hint": "山脚 · 邮局旁的下层信箱", "x": 950, "y": 1004, "w": 48, "h": 36 },
+        { "address": "B", "hint": "半山高台 · 灯塔哨所", "x": 1460, "y": 304, "w": 48, "h": 36 },
+        { "address": "C", "hint": "悬崖中段 · 观景平台", "x": 2750, "y": 664, "w": 48, "h": 36 }
+      ],
+      "letters": [
+        { "id": "A", "address": "A" },
+        { "id": "B", "address": "B" },
+        { "id": "C", "address": "C" }
+      ],
+      "wind_sources": [
+        { "x": 800, "y": 760, "radius": 36 },
+        { "x": 1500, "y": 430, "radius": 36 }
+      ],
+      "wind_fields": [
+        { "x": 720, "y": 640, "w": 160, "h": 240 },
+        { "x": 1420, "y": 310, "w": 160, "h": 240 }
+      ],
+      "recovery_points": [
+        { "id": "r1", "x": 330, "y": 1040 },
+        { "id": "r2", "x": 1550, "y": 1040 },
+        { "id": "r3", "x": 2700, "y": 1040 }
+      ],
+      "obstacles": [
+        { "id": "o1", "x": 400, "y": 0, "w": 100, "h": 240, "safe_top": false, "recovery_point": "r1" },
+        { "id": "o2", "x": 620, "y": 900, "w": 140, "h": 24, "safe_top": true, "recovery_point": "r1" },
+        { "id": "o3", "x": 1150, "y": 0, "w": 120, "h": 300, "safe_top": false, "recovery_point": "r1" },
+        { "id": "o4", "x": 1220, "y": 880, "w": 120, "h": 160, "safe_top": false, "recovery_point": "r2" },
+        { "id": "o5", "x": 1380, "y": 340, "w": 180, "h": 24, "safe_top": true, "recovery_point": "r2" },
+        { "id": "o6", "x": 1760, "y": 380, "w": 200, "h": 24, "safe_top": true, "recovery_point": "r2" },
+        { "id": "o7", "x": 1800, "y": 0, "w": 120, "h": 280, "safe_top": false, "recovery_point": "r2" },
+        { "id": "o8", "x": 1600, "y": 820, "w": 120, "h": 220, "safe_top": false, "recovery_point": "r2" },
+        { "id": "o9", "x": 2050, "y": 860, "w": 120, "h": 180, "safe_top": false, "recovery_point": "r3" },
+        { "id": "o10", "x": 2300, "y": 300, "w": 160, "h": 24, "safe_top": true, "recovery_point": "r3" },
+        { "id": "o11", "x": 2400, "y": 0, "w": 100, "h": 300, "safe_top": false, "recovery_point": "r3" },
+        { "id": "o12", "x": 2500, "y": 880, "w": 140, "h": 160, "safe_top": false, "recovery_point": "r3" },
+        { "id": "o13", "x": 2660, "y": 700, "w": 180, "h": 24, "safe_top": true, "recovery_point": "r3" }
+      ],
+      "narrow_zones": [
+        { "x": 1760, "y": 280, "w": 200, "h": 100 }
+      ]
+    }
+  ]
+}

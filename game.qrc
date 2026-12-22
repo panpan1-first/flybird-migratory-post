@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="config/levels.json">config/levels.json</file>
+        <file alias="resource_manifest.json">resource_manifest.json</file>
+    </qresource>
+</RCC>

@@ -92,8 +92,8 @@
     - Release 构建目录为 `D:\flybird-dev\build-release`，发布包位于 `D:\flybird-dev\dist`。
 
 11. **仓库与 M4 状态（已更新）**
-    - GitHub 私有仓库已建立，默认分支 `main`；M0～M4 实现与测试见当前仓库。
-    - 尚未：邀请 collaborator、设置分支保护、创建 Milestones/Issues、安装 Qt Creator、创建 GitHub Release。
+    - GitHub 公开仓库已建立，默认分支 `main`；M0～M4 与 V1.3.1 实现见当前仓库。
+    - 已完成：协作者 55ma22、PR #2 合并、V1.3.1 电子资料；尚未：设置分支保护、创建 Milestones/Issues、安装 Qt Creator、创建 GitHub Release。
 
 ## SRS V1.1 整合（2026-12-23，已实现）
 

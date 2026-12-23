@@ -7,6 +7,7 @@ int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
     QApplication::setApplicationName(QStringLiteral("FlyBird"));
+    QApplication::setApplicationVersion(QStringLiteral("1.3.1"));
     QApplication::setApplicationDisplayName(QStringLiteral("候鸟邮局"));
     QApplication::setOrganizationName(QStringLiteral("MigratoryPost"));
 

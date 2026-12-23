@@ -4,12 +4,13 @@
 
 ## 当前状态
 
+- **当前产品版本：V1.3.1（2026-12-23）**。用户文档见 [用户使用说明书 PDF](docs/user/FlyBird-用户使用说明书-V1.3.1.pdf)、[DOCX](docs/user/FlyBird-用户使用说明书-V1.3.1.docx) 与 [Markdown 源稿](docs/user/FlyBird-用户使用说明书-V1.3.1.md)。
 - **SRS V1.1 整合完成**：以 M4 主干（`origin/main` 的 `09e3add`）为基线，已整合正式需求 [SRS-v1.1.docx](docs/baseline/SRS-v1.1.docx)、三关正式名称/坐标与收件提示、18 个官方彩蛋、P/Esc 暂停、R 重试、鼠标点击信件栏选信、邮局“取信”补装、完整结算页、30 秒提醒与宽松存档字段回退。没有直接合并旧 PR `feat/desktop-client`；整合记录见 [srs-v11-integration.md](docs/dev/srs-v11-integration.md)。
 - **已验证**：Debug/Release 配置的两个构建目录（`flybird_build_int`、`flybird_build_rel`）均构建成功；Offscreen CTest **14/14 通过**；真实 Windows 平台 `tst_game_ui` **10/10 通过**、`tst_game_flow` **9/9 通过**（1920×1080、150% DPI，另含 960×540 最小窗口页面适配验证与三关运行截图）。
-- **P0 桌面端修复**：`Game` 预加载全部 31 张必需图片后检查缺失项；只要缺失就不创建界面，并由 `main` 显示“必要图像资源加载失败”错误对话框后退出（SRS NFR-04）。新增 `missingRequiredResourceProducesStartupError` 测试，`tst_game_ui` 从 9/9 增至 10/10。该修复在 V1.3 发行包之后进入 `main`，下一次发布需重新打包并更新 SHA。
+- **P0 桌面端修复**：`Game` 预加载全部 31 张必需图片后检查缺失项；只要缺失就不创建界面，并由 `main` 显示“必要图像资源加载失败”错误对话框后退出（SRS NFR-04）。新增 `missingRequiredResourceProducesStartupError` 测试，`tst_game_ui` 当前为 10/10。该修复与帮助页 FR-12 内容修复均已包含在 V1.3.1 安装程序和源码包中；旧 V1.3 包不包含这些修复。
 - **保留内容**：`FlyBirdCore`（领域 + 时钟 + 关卡读取 + 计分 + 存档 + 彩蛋）、`FlyBirdShell`（Game/GameUi/ResourceManager/AudioManager）、`FlyBird` 可执行目标；四层代码结构；14 个测试目标；小鸟显示 **96×72**（碰撞盒仍为 24×18，按试玩反馈从 48×36 放大并换用高清姿态图），振翅初速 **-420**（第二轮试玩反馈，由 SRS 的 -300 提高）；信件显示 44×36（碰撞 20×14）、邮箱显示 88×124（收件区 48×36）并按试玩反馈放大；M4 的 `windeployqt` 发布流程。
 - **试玩反馈修订（2026-12-23）**：第一轮放大并加轮廓突出小鸟、重写玩法说明并把“查看玩法”放进装载页、补全装载页提示和暂停页暂停次数、结算页更紧凑、页面彩蛋气泡不再遮挡标题、HUD 音效按钮增加文字；第二轮提高单次振翅上升高度，重新分布三关障碍与平台（现为 17 / 19 / 26 个），并把 L2/L3 上层风源移到对应窄道入口左侧；第三轮按反馈放大信件与邮箱显示、把帮助页改成简短按键表并简化彩蛋触发与冷却；第四轮扩大投信/拾取/吸风判定范围；第五轮把障碍物由拉伸改为等比缩放裁切（超大石墙等比平铺）。详见 [playtest-feedback.md](docs/dev/playtest-feedback.md)。
-- **发行包**：`E:\新桌面\Learning\software programming\dist\FlyBird-SRS-v1.1-win64.zip`（45,683,720 字节，SHA-256 `c8517eac26cab2851e0ae1c4958aa772c301a26dc42540bb28c23eda2a16232f`，含 2026-12-23 各轮试玩反馈修订），解压后独立运行；部署目录 `E:\新桌面\Learning\software programming\dist\FlyBird-SRS-v1.1-win64`。旧 M4 包 `D:\flybird-dev\dist\FlyBird-M4-win64.zip` 的校验值见 [m4-release.md](docs/dev/m4-release.md)。
+- **V1.3.1 电子资料**：`D:\软件工程与项目管理课程\FlyBird-V1.3.1-电子资料`。包含用户使用说明书、安装程序 `FlyBird-V1.3.1-Setup.exe`（内含全部 Qt 运行库、音频组件和说明书）及 Qt 工程源码包 `FlyBird-QtProject-V1.3.1.zip`。旧 V1.3 发行包 `FlyBird-SRS-v1.3-win64.zip` 的 SHA-256 为 `c8517eac26cab2851e0ae1c4958aa772c301a26dc42540bb28c23eda2a16232f`，保留作历史版本。
 - **实现基线**：以 [SRS V1.1](docs/baseline/SRS-v1.1.docx) 为准；OOA/OOD 按原文保留，M1～M4 开发记录作为历史记录，偏离与待确认项见 [srs-v11-integration.md](docs/dev/srs-v11-integration.md#已知偏差与待确认) 与 [open-questions.md](docs/dev/open-questions.md)。
 
 ## 主要功能
@@ -63,6 +64,7 @@
 | 资源包说明 | [docs/baseline/resource-package-readme.md](docs/baseline/resource-package-readme.md) | `assets/`、`assets_hd/`、`design_reference/` 的用途 |
 | 需求规格说明书 V1.0 | [docs/reference/SRS-v1.0.doc](docs/reference/SRS-v1.0.doc) | 旧版，仅作历史参考 |
 | M1～M4 实现记录 | [m1](docs/dev/m1-implementation.md)、[m2](docs/dev/m2-implementation.md)、[m3](docs/dev/m3-implementation.md)、[m4](docs/dev/m4-release.md) | 历史记录；M3 的临时彩蛋与临时地图已被 SRS V1.1 实现替换 |
+| 用户使用说明书 | [docs/user/FlyBird-用户使用说明书-V1.3.1.pdf](docs/user/FlyBird-用户使用说明书-V1.3.1.pdf) | 安装、操作、界面、三关、规则、存档与常见问题；同目录提供 DOCX 和 Markdown 源稿 |
 | 本机构建环境 | [docs/dev/local-build-environment.md](docs/dev/local-build-environment.md) | Qt/CMake 路径、ASCII 构建目录和命令 |
 
 ## 构建与运行

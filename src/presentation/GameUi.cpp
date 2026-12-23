@@ -642,7 +642,8 @@ void GameUi::buildHelpPanel()
         "<tr><td style='color:#ffd873;'><b>P / Esc</b></td><td>暂停 / 继续</td></tr>"
         "<tr><td style='color:#ffd873;'><b>R</b></td><td>暂停或结算时重试</td></tr>"
         "</table>"
-        "<p style='margin-top:8px;'>信落稳 0.5 秒后，靠近自动拾回；三封送达后飞回邮局。</p>"
+        "<p style='margin-top:8px;'>带得越多飞得越吃力；信进入风场会被托起。</p>"
+        "<p style='margin-top:6px;'>信落稳 0.5 秒后，靠近自动拾回；三封送达后飞回邮局。</p>"
         "<p style='margin-top:6px; color:#ffd873;'>小彩蛋：空手按 Q、没风按 E、同时按 A+D、站在平台上发呆、反复暂停……都可能有人冒泡。</p>"
         "</div>"));
     helpText->setObjectName(QStringLiteral("helpText"));

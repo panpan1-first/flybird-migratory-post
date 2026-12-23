@@ -1,11 +1,13 @@
 {
   "id": 1,
-  "name": "晨曦海滨",
-  "note": "M1 临时坐标：等待 V1.1 三关坐标表替换；当前 windSources 为空，风场在 M2 接入。",
+  "name": "林间初投",
+  "subtitle": "晨曦林间",
+  "description": "从林间邮局出发，熟悉装载、上下两条航线与失落信件的回收。满载很吃力，必要时就在邮局补装。",
   "world": {
     "width": 3200,
     "height": 1080
   },
+  "groundY": 1040,
   "postOffice": {
     "x": 60,
     "y": 840,
@@ -19,87 +21,190 @@
   "mailboxes": [
     {
       "address": "A",
+      "hint": "下层近端 · 林间木屋",
       "x": 760,
-      "y": 620,
+      "y": 1004,
       "width": 48,
       "height": 36
     },
     {
       "address": "B",
-      "x": 1480,
-      "y": 460,
+      "hint": "上层中段 · 高台信箱",
+      "x": 1466,
+      "y": 364,
       "width": 48,
       "height": 36
     },
     {
       "address": "C",
-      "x": 2200,
-      "y": 760,
+      "hint": "右侧开阔地 · 高处平台",
+      "x": 2866,
+      "y": 744,
       "width": 48,
       "height": 36
     }
   ],
   "obstacles": [
     {
-      "id": "L1.platform.a",
-      "x": 744,
-      "y": 656,
-      "width": 64,
-      "height": 64,
-      "topSafe": true,
-      "recoveryPointId": ""
+      "id": "L1.o1",
+      "x": 420,
+      "y": 0,
+      "width": 120,
+      "height": 260,
+      "topSafe": false,
+      "recoveryPointId": "r1"
     },
     {
-      "id": "L1.platform.b",
-      "x": 1464,
-      "y": 496,
-      "width": 64,
-      "height": 64,
-      "topSafe": true,
-      "recoveryPointId": ""
+      "id": "L1.o2",
+      "x": 700,
+      "y": 660,
+      "width": 140,
+      "height": 200,
+      "topSafe": false,
+      "recoveryPointId": "r1"
     },
     {
-      "id": "L1.platform.c",
-      "x": 2184,
-      "y": 796,
-      "width": 64,
-      "height": 64,
+      "id": "L1.o3",
+      "x": 520,
+      "y": 820,
+      "width": 160,
+      "height": 24,
       "topSafe": true,
-      "recoveryPointId": ""
+      "recoveryPointId": "r1"
     },
     {
-      "id": "L1.stone.1",
+      "id": "L1.o4",
+      "x": 1380,
+      "y": 400,
+      "width": 220,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L1.o5",
+      "x": 1640,
+      "y": 0,
+      "width": 260,
+      "height": 310,
+      "topSafe": false,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L1.o6",
+      "x": 1640,
+      "y": 430,
+      "width": 260,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L1.o7",
+      "x": 2200,
+      "y": 0,
+      "width": 100,
+      "height": 240,
+      "topSafe": false,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L1.o8",
+      "x": 2450,
+      "y": 900,
+      "width": 120,
+      "height": 140,
+      "topSafe": false,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L1.o9",
+      "x": 2780,
+      "y": 780,
+      "width": 220,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L1.o10",
+      "x": 880,
+      "y": 760,
+      "width": 160,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L1.o11",
       "x": 1120,
-      "y": 880,
-      "width": 64,
-      "height": 64,
+      "y": 0,
+      "width": 100,
+      "height": 230,
       "topSafe": false,
-      "recoveryPointId": ""
+      "recoveryPointId": "r1"
     },
     {
-      "id": "L1.stone.2",
-      "x": 1800,
-      "y": 560,
-      "width": 64,
-      "height": 64,
-      "topSafe": false,
-      "recoveryPointId": "rp1"
+      "id": "L1.o12",
+      "x": 1180,
+      "y": 620,
+      "width": 160,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
     },
     {
-      "id": "L1.stone.3",
+      "id": "L1.o13",
+      "x": 1960,
+      "y": 0,
+      "width": 100,
+      "height": 220,
+      "topSafe": false,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L1.o14",
+      "x": 2080,
+      "y": 620,
+      "width": 160,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L1.o15",
       "x": 2600,
-      "y": 920,
-      "width": 64,
-      "height": 64,
+      "y": 0,
+      "width": 100,
+      "height": 280,
       "topSafe": false,
-      "recoveryPointId": ""
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L1.o16",
+      "x": 2360,
+      "y": 820,
+      "width": 150,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L1.o17",
+      "x": 3040,
+      "y": 600,
+      "width": 140,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r2"
     }
   ],
-  "recoveryPoints": [
+  "narrowPassages": [
     {
-      "id": "rp1",
-      "x": 1800,
-      "y": 1060
+      "x": 1640,
+      "y": 310,
+      "width": 260,
+      "height": 120
     }
   ],
   "windSources": [
@@ -107,32 +212,28 @@
       "id": "L1.wind.1",
       "marker": {
         "x": 1000,
-        "y": 760
+        "y": 600
       },
-      "radius": 36,
+      "radius": 96,
       "refreshSeconds": 8,
       "field": {
         "x": 920,
-        "y": 640,
-        "width": 160,
-        "height": 240
-      }
-    },
-    {
-      "id": "L1.wind.2",
-      "marker": {
-        "x": 2000,
-        "y": 600
-      },
-      "radius": 36,
-      "refreshSeconds": 8,
-      "field": {
-        "x": 1920,
         "y": 480,
         "width": 160,
         "height": 240
       }
     }
   ],
-  "narrowPassages": []
+  "recoveryPoints": [
+    {
+      "id": "r1",
+      "x": 300,
+      "y": 1040
+    },
+    {
+      "id": "r2",
+      "x": 2300,
+      "y": 1040
+    }
+  ]
 }

@@ -17,6 +17,7 @@ private slots:
     void initialStateAndPickUp();
     void launchAndFlightPhysics();
     void landingAndRecoveryConditions();
+    void fallSpeedIsCapped();
     void deliveryIsFinal();
     void relocationMakesALetterRecoverableAgain();
     void resetRestoresPendingState();
@@ -69,13 +70,30 @@ void LetterTest::landingAndRecoveryConditions()
     QVERIFY(!letter.canRecover(QPointF(100.0, 100.0)));
     letter.updatePosition(0.02);
     QVERIFY(letter.canRecover(QPointF(100.0, 100.0)));
-    QVERIFY(letter.canRecover(QPointF(148.0, 100.0)));
-    QVERIFY(!letter.canRecover(QPointF(149.0, 100.0)));
+    // Playtest feedback: recovery range widened from 48px to 96px.
+    QVERIFY(letter.canRecover(QPointF(196.0, 100.0)));
+    QVERIFY(!letter.canRecover(QPointF(197.0, 100.0)));
 
     QVERIFY(letter.recover());
     QVERIFY(letter.state() == LetterState::Carried);
     QVERIFY(!letter.recover());
     QVERIFY(!letter.canRecover(QPointF(100.0, 100.0)));
+}
+
+void LetterTest::fallSpeedIsCapped()
+{
+    Letter letter(QStringLiteral("A"), QStringLiteral("A"));
+    QVERIFY(letter.pickUp());
+    QVERIFY(letter.launch(QPointF(0.0, 0.0), QPointF(0.0, 0.0)));
+
+    // 1 秒自由落体后速度应被限制在最大下落速度 360，而不是无上限地增长。
+    letter.updatePosition(1.0);
+    QVERIFY(approx(letter.velocity().y(), 360.0));
+    QVERIFY(approx(letter.position().y(), 360.0));
+
+    letter.updatePosition(1.0);
+    QVERIFY(approx(letter.velocity().y(), 360.0));
+    QVERIFY(approx(letter.position().y(), 720.0));
 }
 
 void LetterTest::deliveryIsFinal()

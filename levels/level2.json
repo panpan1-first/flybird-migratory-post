@@ -1,11 +1,13 @@
 {
   "id": 2,
-  "name": "青山古镇峡谷",
-  "note": "M2 临时坐标：等待 V1.1 三关坐标表替换。",
+  "name": "峡谷借风",
+  "subtitle": "青山古镇峡谷",
+  "description": "上层捷径只有一百二十像素高，下层远路却风源充足。收风、改道或减载，哪条路更划算？",
   "world": {
     "width": 3200,
     "height": 1080
   },
+  "groundY": 1040,
   "postOffice": {
     "x": 60,
     "y": 840,
@@ -19,101 +21,222 @@
   "mailboxes": [
     {
       "address": "A",
-      "x": 820,
-      "y": 640,
+      "hint": "下层中段 · 古镇门廊",
+      "x": 1320,
+      "y": 1004,
       "width": 48,
       "height": 36
     },
     {
       "address": "B",
-      "x": 1580,
-      "y": 500,
+      "hint": "峡谷高处 · 观景台",
+      "x": 2520,
+      "y": 364,
       "width": 48,
       "height": 36
     },
     {
       "address": "C",
-      "x": 2380,
-      "y": 720,
+      "hint": "下层远端 · 石桥驿",
+      "x": 2900,
+      "y": 1004,
       "width": 48,
       "height": 36
     }
   ],
   "obstacles": [
     {
-      "id": "L2.platform.a",
-      "x": 804,
-      "y": 676,
-      "width": 64,
-      "height": 64,
-      "topSafe": true,
-      "recoveryPointId": ""
+      "id": "L2.o1",
+      "x": 760,
+      "y": 0,
+      "width": 90,
+      "height": 220,
+      "topSafe": false,
+      "recoveryPointId": "r1"
     },
     {
-      "id": "L2.platform.b",
-      "x": 1564,
-      "y": 536,
-      "width": 64,
-      "height": 64,
-      "topSafe": true,
-      "recoveryPointId": ""
-    },
-    {
-      "id": "L2.platform.c",
-      "x": 2364,
-      "y": 756,
-      "width": 64,
-      "height": 64,
-      "topSafe": true,
-      "recoveryPointId": ""
-    },
-    {
-      "id": "L2.stone.1",
-      "x": 1240,
+      "id": "L2.o2",
+      "x": 1150,
       "y": 900,
-      "width": 64,
-      "height": 64,
+      "width": 120,
+      "height": 140,
       "topSafe": false,
-      "recoveryPointId": ""
+      "recoveryPointId": "r2"
     },
     {
-      "id": "L2.stone.2",
-      "x": 1960,
-      "y": 620,
-      "width": 64,
-      "height": 64,
+      "id": "L2.o3",
+      "x": 1300,
+      "y": 0,
+      "width": 760,
+      "height": 280,
       "topSafe": false,
-      "recoveryPointId": "rp2"
+      "recoveryPointId": "r1"
     },
     {
-      "id": "L2.stone.3",
+      "id": "L2.o4",
+      "x": 1300,
+      "y": 400,
+      "width": 760,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L2.o5",
+      "x": 740,
+      "y": 860,
+      "width": 160,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L2.o6",
+      "x": 1950,
+      "y": 880,
+      "width": 160,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L2.o7",
+      "x": 2430,
+      "y": 400,
+      "width": 180,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L2.o8",
+      "x": 2250,
+      "y": 900,
+      "width": 120,
+      "height": 140,
+      "topSafe": false,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L2.o9",
       "x": 2700,
-      "y": 940,
-      "width": 64,
-      "height": 64,
+      "y": 0,
+      "width": 100,
+      "height": 240,
       "topSafe": false,
-      "recoveryPointId": ""
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L2.o10",
+      "x": 420,
+      "y": 0,
+      "width": 90,
+      "height": 240,
+      "topSafe": false,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L2.o11",
+      "x": 200,
+      "y": 460,
+      "width": 140,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L2.o12",
+      "x": 560,
+      "y": 640,
+      "width": 150,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L2.o13",
+      "x": 1000,
+      "y": 620,
+      "width": 150,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L2.o14",
+      "x": 1050,
+      "y": 820,
+      "width": 140,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L2.o15",
+      "x": 2180,
+      "y": 0,
+      "width": 90,
+      "height": 250,
+      "topSafe": false,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L2.o16",
+      "x": 2280,
+      "y": 680,
+      "width": 150,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L2.o17",
+      "x": 2800,
+      "y": 760,
+      "width": 150,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r2"
+    },
+    {
+      "id": "L2.o18",
+      "x": 1360,
+      "y": 680,
+      "width": 150,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r1"
+    },
+    {
+      "id": "L2.o19",
+      "x": 3000,
+      "y": 580,
+      "width": 140,
+      "height": 24,
+      "topSafe": true,
+      "recoveryPointId": "r2"
     }
   ],
-  "recoveryPoints": [
+  "narrowPassages": [
     {
-      "id": "rp2",
-      "x": 1960,
-      "y": 1060
+      "x": 1300,
+      "y": 280,
+      "width": 760,
+      "height": 120
     }
   ],
   "windSources": [
     {
       "id": "L2.wind.1",
       "marker": {
-        "x": 1060,
-        "y": 780
+        "x": 900,
+        "y": 700
       },
-      "radius": 36,
+      "radius": 96,
       "refreshSeconds": 8,
       "field": {
-        "x": 980,
-        "y": 660,
+        "x": 820,
+        "y": 580,
         "width": 160,
         "height": 240
       }
@@ -121,18 +244,29 @@
     {
       "id": "L2.wind.2",
       "marker": {
-        "x": 2060,
-        "y": 620
+        "x": 1190,
+        "y": 440
       },
-      "radius": 36,
+      "radius": 96,
       "refreshSeconds": 8,
       "field": {
-        "x": 1980,
-        "y": 500,
+        "x": 1110,
+        "y": 320,
         "width": 160,
         "height": 240
       }
     }
   ],
-  "narrowPassages": []
+  "recoveryPoints": [
+    {
+      "id": "r1",
+      "x": 320,
+      "y": 1040
+    },
+    {
+      "id": "r2",
+      "x": 2150,
+      "y": 1040
+    }
+  ]
 }

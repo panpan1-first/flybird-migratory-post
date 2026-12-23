@@ -39,6 +39,7 @@ public:
     int carriedCount() const;
     int direction() const;
     int horizontalInput() const;
+    bool grounded() const;
 
 private:
     QPointF m_position;
@@ -52,6 +53,7 @@ private:
     qreal m_flapCooldown = 0.0;
     int m_direction = 1;
     int m_horizontalInput = 0;
+    bool m_grounded = false;
 };
 
 #endif // BIRD_H

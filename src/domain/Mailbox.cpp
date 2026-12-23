@@ -6,8 +6,9 @@
 #include <QLineF>
 #include <QtGlobal>
 
-Mailbox::Mailbox(const QString &address, const QRectF &receiveArea)
+Mailbox::Mailbox(const QString &address, const QRectF &receiveArea, const QString &hint)
     : m_address(address)
+    , m_hint(hint)
     , m_receiveArea(receiveArea)
 {
 }
@@ -19,7 +20,14 @@ bool Mailbox::matches(const Letter &letter) const
 
 bool Mailbox::containsPath(const QPointF &start, const QPointF &end) const
 {
-    const QRectF expanded = m_receiveArea.adjusted(
+    // 判定范围覆盖放大后的邮箱外观并留出宽容余量，再叠加信件自身的半尺寸。
+    // 收件区数据本身仍保持 SRS 的 48×36。
+    const QRectF deliveryArea = m_receiveArea.adjusted(
+        -GameConstants::MailboxDeliveryMarginX,
+        -GameConstants::MailboxDeliveryMarginTop,
+        GameConstants::MailboxDeliveryMarginX,
+        GameConstants::MailboxDeliveryMarginBottom);
+    const QRectF expanded = deliveryArea.adjusted(
         -GameConstants::LetterCollisionWidth / 2.0,
         -GameConstants::LetterCollisionHeight / 2.0,
         GameConstants::LetterCollisionWidth / 2.0,
@@ -46,6 +54,11 @@ void Mailbox::reset()
 QString Mailbox::address() const
 {
     return m_address;
+}
+
+QString Mailbox::hint() const
+{
+    return m_hint;
 }
 
 QRectF Mailbox::receiveArea() const

@@ -44,6 +44,9 @@ void Letter::updatePosition(qreal dt)
     if (m_state == LetterState::InFlight) {
         m_lastPosition = m_position;
         m_velocity.setY(m_velocity.y() + GameConstants::LetterGravity * dt);
+        if (m_velocity.y() > GameConstants::LetterMaxFallSpeed) {
+            m_velocity.setY(GameConstants::LetterMaxFallSpeed);
+        }
         m_position += m_velocity * dt;
     } else if (m_state == LetterState::Landed) {
         m_landedDuration += dt;

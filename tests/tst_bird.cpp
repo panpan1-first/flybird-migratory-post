@@ -18,6 +18,7 @@ private slots:
     void initialState();
     void applyLoadRecalculatesPhysics();
     void flapAndCooldown();
+    void flapRiseDecreasesWithLoad();
     void horizontalInputTurnsTheBird();
     void maxFallSpeedIsCapped();
     void collisionRectIsCentered();
@@ -36,7 +37,7 @@ void BirdTest::initialState()
     QVERIFY(approx(bird.velocity().x(), 0.0));
     QVERIFY(approx(bird.velocity().y(), 0.0));
     QVERIFY(approx(bird.gravity(), 900.0));
-    QVERIFY(approx(bird.flapStrength(), -300.0));
+    QVERIFY(approx(bird.flapStrength(), -420.0));
     QVERIFY(approx(bird.maxFallSpeed(), 420.0));
     QVERIFY(approx(bird.horizontalSpeed(), 160.0));
     QVERIFY(!bird.hasStoredWind());
@@ -51,7 +52,7 @@ void BirdTest::applyLoadRecalculatesPhysics()
 
     QCOMPARE(bird.carriedCount(), 3);
     QVERIFY(approx(bird.gravity(), 900.0 + 3.0 * 120.0));
-    QVERIFY(approx(bird.flapStrength(), -300.0 + 3.0 * 30.0));
+    QVERIFY(approx(bird.flapStrength(), -420.0 + 3.0 * 30.0));
     QVERIFY(approx(bird.maxFallSpeed(), 420.0 + 3.0 * 30.0));
 
     bird.applyLoad(9);
@@ -66,12 +67,38 @@ void BirdTest::flapAndCooldown()
     Bird bird;
 
     QVERIFY(bird.flap());
-    QVERIFY(approx(bird.velocity().y(), -300.0));
+    QVERIFY(approx(bird.velocity().y(), -420.0));
     QVERIFY(!bird.flap());
 
     bird.updatePosition(0.2);
     QVERIFY(bird.flap());
-    QVERIFY(approx(bird.velocity().y(), -300.0));
+    QVERIFY(approx(bird.velocity().y(), -420.0));
+}
+
+void BirdTest::flapRiseDecreasesWithLoad()
+{
+    auto apexRise = [](int load) {
+        Bird bird;
+        bird.applyLoad(load);
+        bird.flap();
+        const qreal startY = bird.position().y();
+        qreal highest = startY;
+        const qreal dt = GameConstants::FixedStepSeconds;
+        for (int i = 0; i < 120; ++i) {
+            bird.updatePosition(dt);
+            highest = qMin(highest, bird.position().y());
+            if (bird.velocity().y() > 0.0) {
+                break;
+            }
+        }
+        return startY - highest;
+    };
+
+    const qreal emptyRise = apexRise(0);
+    const qreal loadedRise = apexRise(3);
+    QVERIFY2(emptyRise > 90.0, qPrintable(QStringLiteral("empty rise: %1").arg(emptyRise)));
+    QVERIFY2(loadedRise < emptyRise, qPrintable(QStringLiteral("loaded rise: %1").arg(loadedRise)));
+    QVERIFY(loadedRise > 35.0);
 }
 
 void BirdTest::horizontalInputTurnsTheBird()

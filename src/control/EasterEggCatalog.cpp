@@ -2,23 +2,21 @@
 
 namespace {
 
-// PROVISIONAL: The threshold/dialogue data below is a temporary, self-consistent
-// 18-item set because SRS V1.1 is not available in the repository. Replace this
-// table with the official V1.1 data without changing the manager/UI interfaces.
 EasterEggRule makeRule(int id,
                        GameEvent event,
-                       int threshold,
                        bool crossRetry,
-                       const QString &line)
+                       const QString &line,
+                       const QString &summary)
 {
     EasterEggRule rule;
     rule.id = id;
     rule.code = QStringLiteral("EG-%1").arg(id, 2, 10, QLatin1Char('0'));
     rule.event = event;
-    rule.threshold = threshold;
+    rule.threshold = 1;
     rule.crossRetry = crossRetry;
     rule.line = line;
     rule.audioId = QStringLiteral("easter_egg_chime");
+    Q_UNUSED(summary);
     return rule;
 }
 
@@ -31,43 +29,44 @@ EasterEggCatalog::EasterEggCatalog()
 
 bool EasterEggCatalog::loadDefaultRules()
 {
+    // Official SRS V1.1 (2026-12, tables 3-1..3-18) dialogue.
     m_rules = {
-        makeRule(1, GameEvent::EnterLevel, 1, false,
-                 QStringLiteral("邮局的风铃响了，第一封信正等你。")),
-        makeRule(2, GameEvent::OpenLoadout, 2, false,
-                 QStringLiteral("又回到装载页了，别把信落下。")),
-        makeRule(3, GameEvent::ConfirmLoadout, 1, false,
-                 QStringLiteral("邮票贴稳了，带着信出发吧！")),
-        makeRule(4, GameEvent::StartFlying, 1, false,
-                 QStringLiteral("晨雾散开，沿着海风去找邮箱。")),
-        makeRule(5, GameEvent::DropLetter, 1, false,
-                 QStringLiteral("信封划出一道彩色弧线。")),
-        makeRule(6, GameEvent::LetterLanded, 1, false,
-                 QStringLiteral("信落地了，靠近它会自动回收。")),
-        makeRule(7, GameEvent::RecoverLetter, 1, false,
-                 QStringLiteral("失而复得，找准角度再投一次。")),
-        makeRule(8, GameEvent::MarkDelivered, 1, false,
-                 QStringLiteral("第一封信顺利投进邮箱！")),
-        makeRule(9, GameEvent::MarkDelivered, 3, false,
-                 QStringLiteral("三封信都送达了，只差返航。")),
-        makeRule(10, GameEvent::Collision, 1, false,
-                 QStringLiteral("撞到障碍会损失 5 秒。")),
-        makeRule(11, GameEvent::Collision, 3, false,
-                 QStringLiteral("连续碰撞可不行，稳住方向。")),
-        makeRule(12, GameEvent::CollectWind, 1, false,
-                 QStringLiteral("收集到上升气流，按 E 可释放。")),
-        makeRule(13, GameEvent::ReleaseWind, 1, false,
-                 QStringLiteral("风场升起，借它飞得更高吧。")),
-        makeRule(14, GameEvent::WindFieldExpired, 1, false,
-                 QStringLiteral("临时风场散去，再去找风源。")),
-        makeRule(15, GameEvent::RetryLevel, 3, true,
-                 QStringLiteral("第三次重新出发，这次一定行。")),
-        makeRule(16, GameEvent::OpenLoadout, 3, true,
-                 QStringLiteral("第三次打开装载页，路线记住了。")),
-        makeRule(17, GameEvent::LevelFail, 1, false,
-                 QStringLiteral("时间不够了，下次少撞障碍吧。")),
-        makeRule(18, GameEvent::LevelSuccess, 1, false,
-                 QStringLiteral("三封信送达并返航，邮局为你亮灯。")),
+        makeRule(1, GameEvent::DropLetter, false,
+                 QStringLiteral("空气快递，包邮到家。"), QStringLiteral("空气快递")),
+        makeRule(2, GameEvent::ReleaseWind, false,
+                 QStringLiteral("今天的风，还没进货。"), QStringLiteral("无风起浪")),
+        makeRule(3, GameEvent::ReleaseWind, false,
+                 QStringLiteral("上一阵风还没下班呢。"), QStringLiteral("风还在上班")),
+        makeRule(4, GameEvent::CollectWind, false,
+                 QStringLiteral("你的口袋里已经有我的同事了。"), QStringLiteral("风袋满了")),
+        makeRule(5, GameEvent::ConfirmLoadout, false,
+                 QStringLiteral("信一封不带，你是准备出去兜风？"), QStringLiteral("忘带业务")),
+        makeRule(6, GameEvent::StartFlying, false,
+                 QStringLiteral("路线可以纠结，翅膀先统一意见。"), QStringLiteral("左右为难")),
+        makeRule(7, GameEvent::StartFlying, false,
+                 QStringLiteral("一下一下扇，我的翅膀没有自动挡。"), QStringLiteral("长按起飞失败")),
+        makeRule(8, GameEvent::EnterLevel, false,
+                 QStringLiteral("暂时转岗地勤。"), QStringLiteral("地勤体验")),
+        makeRule(9, GameEvent::StartFlying, false,
+                 QStringLiteral("前方暂无邮政业务。"), QStringLiteral("世界尽头")),
+        makeRule(10, GameEvent::MissLetter, false,
+                 QStringLiteral("这封写着 %1，我可不敢拆。"), QStringLiteral("送错门了")),
+        makeRule(11, GameEvent::MissLetter, false,
+                 QStringLiteral("我们已经很熟了，但地址还是得对。"), QStringLiteral("又来串门")),
+        makeRule(12, GameEvent::RecoverLetter, false,
+                 QStringLiteral("这封信的旅行经历，比我还丰富。"), QStringLiteral("熟练回收员")),
+        makeRule(13, GameEvent::Collision, false,
+                 QStringLiteral("要不先送两封，再来挑战？"), QStringLiteral("满载钻窄路")),
+        makeRule(14, GameEvent::OpenLoadout, false,
+                 QStringLiteral("放心，出门不用每次都打卡。"), QStringLiteral("反复回邮局")),
+        makeRule(15, GameEvent::RetryLevel, true,
+                 QStringLiteral("又到茶歇时间了？"), QStringLiteral("反复暂停")),
+        makeRule(16, GameEvent::RetryLevel, true,
+                 QStringLiteral("航线越来越熟了，这回祝你顺风。"), QStringLiteral("再试一次")),
+        makeRule(17, GameEvent::LevelFail, false,
+                 QStringLiteral("信都到家了，我还没到家。"), QStringLiteral("忘记下班")),
+        makeRule(18, GameEvent::LevelSuccess, false,
+                 QStringLiteral("邮袋空了，今天的任务圆满了。"), QStringLiteral("空手返航")),
     };
     return m_rules.size() == 18;
 }

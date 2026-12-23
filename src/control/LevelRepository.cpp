@@ -115,6 +115,20 @@ std::unique_ptr<Level> LevelRepository::load(int levelId, QString *error) const
     if (!readString(root, QStringLiteral("name"), name) || name.isEmpty()) {
         name = QStringLiteral("第%1关").arg(levelId);
     }
+    QString subtitle;
+    QString description;
+    if (root.contains(QStringLiteral("subtitle"))) {
+        if (!readString(root, QStringLiteral("subtitle"), subtitle)) {
+            setError(error, QStringLiteral("subtitle 必须是字符串"));
+            return nullptr;
+        }
+    }
+    if (root.contains(QStringLiteral("description"))) {
+        if (!readString(root, QStringLiteral("description"), description)) {
+            setError(error, QStringLiteral("description 必须是字符串"));
+            return nullptr;
+        }
+    }
 
     const QJsonValue worldValue = root.value(QStringLiteral("world"));
     if (!worldValue.isObject()) {
@@ -135,6 +149,15 @@ std::unique_ptr<Level> LevelRepository::load(int levelId, QString *error) const
         return nullptr;
     }
     const QSizeF worldSize(worldWidth, worldHeight);
+
+    qreal groundY = worldHeight;
+    if (root.contains(QStringLiteral("groundY"))) {
+        if (!readNumber(root, QStringLiteral("groundY"), groundY)
+            || groundY <= 0.0 || groundY > worldHeight) {
+            setError(error, QStringLiteral("groundY 无效或超出世界范围"));
+            return nullptr;
+        }
+    }
 
     const QJsonValue postOfficeValue = root.value(QStringLiteral("postOffice"));
     if (!postOfficeValue.isObject()) {
@@ -237,7 +260,14 @@ std::unique_ptr<Level> LevelRepository::load(int levelId, QString *error) const
             setError(error, QStringLiteral("邮箱 %1 的收件区无效或超出世界范围").arg(address));
             return nullptr;
         }
-        mailboxes.push_back(std::make_unique<Mailbox>(address, receiveArea));
+        QString hint;
+        if (object.contains(QStringLiteral("hint"))) {
+            if (!readString(object, QStringLiteral("hint"), hint)) {
+                setError(error, QStringLiteral("邮箱 %1 的 hint 必须是字符串").arg(address));
+                return nullptr;
+            }
+        }
+        mailboxes.push_back(std::make_unique<Mailbox>(address, receiveArea, hint));
     }
 
     std::vector<std::unique_ptr<StaticObstacle>> obstacles;
@@ -414,6 +444,9 @@ std::unique_ptr<Level> LevelRepository::load(int levelId, QString *error) const
     }
 
     auto level = std::make_unique<Level>(levelId, name, worldSize, postOffice, birdStart);
+    level->setSubtitle(subtitle);
+    level->setDescription(description);
+    level->setGroundY(groundY);
     for (auto &mailbox : mailboxes) {
         level->addMailbox(std::move(mailbox));
     }

@@ -10,7 +10,7 @@ class Letter;
 class Mailbox
 {
 public:
-    Mailbox(const QString &address, const QRectF &receiveArea);
+    Mailbox(const QString &address, const QRectF &receiveArea, const QString &hint = QString());
 
     bool matches(const Letter &letter) const;
     bool containsPath(const QPointF &start, const QPointF &end) const;
@@ -18,6 +18,7 @@ public:
     void reset();
 
     QString address() const;
+    QString hint() const;
     QRectF receiveArea() const;
     bool isReceived() const;
     QString receivedLetterId() const;
@@ -28,6 +29,7 @@ public:
 
 private:
     QString m_address;
+    QString m_hint;
     QRectF m_receiveArea;
     bool m_received = false;
     QString m_receivedLetterId;

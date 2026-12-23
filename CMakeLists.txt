@@ -63,6 +63,7 @@ qt_add_executable(tst_smoke
     tests/tst_smoke.cpp
     resources.qrc
 )
+target_include_directories(tst_smoke PRIVATE src)
 target_link_libraries(tst_smoke PRIVATE Qt6::Test Qt6::Core)
 add_test(NAME tst_smoke COMMAND tst_smoke)
 

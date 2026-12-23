@@ -1,5 +1,7 @@
 # M4 实现记录：测试与发布
 
+> 历史记录：本页记录 M4 阶段的构建与发布包（`D:\flybird-dev\dist\FlyBird-M4-win64.zip`）。SRS V1.1 整合后的当前发布包为 `dist/FlyBird-SRS-v1.1-win64.zip`，验证与路径见 [srs-v11-integration.md](srs-v11-integration.md)。
+
 记录时间：2026-12-22。M4 范围经确认是“测试与发布”。
 
 ## 构建与测试

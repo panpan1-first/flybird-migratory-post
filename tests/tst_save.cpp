@@ -1,5 +1,6 @@
 #include <QDir>
 #include <QFile>
+#include <array>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -166,15 +167,18 @@ void SaveDataTest::invalidFieldsAreRejected()
     struct Case {
         const char *name;
         QByteArray content;
-        SaveResult expected;
+        int expectedUnlocked;
+        QJsonArray expectedScores;
+        bool expectedSound;
     };
 
     const QList<Case> cases = {
-        {"unlocked-out-of-range", validJson(1, 4, QJsonArray{0, 0, 0}, true), SaveResult::Corrupt},
-        {"wrong-score-count", validJson(1, 1, QJsonArray{0, 0}, true), SaveResult::Corrupt},
-        {"invalid-score", validJson(1, 1, QJsonArray{250, 0, 0}, true), SaveResult::Corrupt},
-        {"wrong-sound-type", validJson(1, 1, QJsonArray{0, 0, 0}, true).replace("\"sound_enabled\":true", "\"sound_enabled\":\"yes\""), SaveResult::Corrupt},
-        {"schema-type", QByteArray("{\"schema_version\":\"1\",\"unlocked_level\":1,\"best_scores\":[0,0,0],\"sound_enabled\":true}"), SaveResult::Corrupt},
+        {"unlocked-out-of-range", validJson(1, 4, QJsonArray{0, 0, 0}, true), 1, QJsonArray{0, 0, 0}, true},
+        {"wrong-score-count", validJson(1, 1, QJsonArray{0, 0}, true), 1, QJsonArray{0, 0, 0}, true},
+        {"invalid-score", validJson(1, 1, QJsonArray{250, 0, 0}, true), 1, QJsonArray{0, 0, 0}, true},
+        {"wrong-sound-type", validJson(1, 1, QJsonArray{0, 0, 0}, true).replace("\"sound_enabled\":true", "\"sound_enabled\":\"yes\""), 1, QJsonArray{0, 0, 0}, true},
+        {"schema-type", QByteArray("{\"schema_version\":\"1\",\"unlocked_level\":1,\"best_scores\":[0,0,0],\"sound_enabled\":true}"), 1, QJsonArray{0, 0, 0}, true},
+        {"unlock-consistency", validJson(1, 1, QJsonArray{420, 0, 0}, true), 2, QJsonArray{420, 0, 0}, true},
     };
 
     for (const Case &testCase : cases) {
@@ -183,10 +187,17 @@ void SaveDataTest::invalidFieldsAreRejected()
         JsonFileStorage storage(path);
         SaveData data;
         const SaveResult result = data.load(&storage);
-        if (result != testCase.expected) {
+        if (result != SaveResult::Normal) {
             qWarning() << "case" << testCase.name << "returned" << static_cast<int>(result);
         }
-        QVERIFY(result == testCase.expected);
+        QVERIFY(result == SaveResult::Normal);
+        QVERIFY(!data.isWriteBlocked());
+        QCOMPARE(data.unlockedLevel(), testCase.expectedUnlocked);
+        const std::array<int, 3> expectedScores = {testCase.expectedScores.at(0).toInt(),
+                                                   testCase.expectedScores.at(1).toInt(),
+                                                   testCase.expectedScores.at(2).toInt()};
+        QVERIFY(data.bestScores() == expectedScores);
+        QCOMPARE(data.isSoundEnabled(), testCase.expectedSound);
     }
 }
 

@@ -1,5 +1,7 @@
 #include "EasterEggManager.h"
 
+#include <QDateTime>
+
 #include <algorithm>
 
 EasterEggManager::EasterEggManager()
@@ -9,15 +11,10 @@ EasterEggManager::EasterEggManager()
 
 void EasterEggManager::startRound(int levelId, bool isRetry)
 {
-    if (!isRetry || levelId != m_levelId) {
-        m_sessionCounts.clear();
-        m_sessionShown.clear();
-    }
-
-    m_roundCounts.clear();
-    m_roundShown.clear();
+    Q_UNUSED(isRetry);
     m_levelId = levelId;
     m_roundActive = true;
+    m_roundShown.clear();
 }
 
 void EasterEggManager::resetRound(int levelId, bool isRetry)
@@ -25,38 +22,47 @@ void EasterEggManager::resetRound(int levelId, bool isRetry)
     startRound(levelId, isRetry);
 }
 
-QVector<const EasterEggRule *> EasterEggManager::evaluate(GameEvent event,
-                                                          const EventContext &context)
+qreal EasterEggManager::uiCooldown() const
 {
-    Q_UNUSED(context);
+    if (m_lastShownMs <= 0) {
+        return 0.0;
+    }
+    const qint64 elapsed = QDateTime::currentMSecsSinceEpoch() - m_lastShownMs;
+    return qMax<qint64>(0, kMinGapMs - elapsed) / 1000.0;
+}
 
-    QVector<const EasterEggRule *> candidates;
-    for (const EasterEggRule &rule : m_catalog.rules()) {
-        if (rule.event != event) {
-            continue;
-        }
-
-        const bool alreadyShown = rule.crossRetry
-            ? m_sessionShown.contains(rule.id)
-            : m_roundShown.contains(rule.id);
-        if (alreadyShown) {
-            continue;
-        }
-
-        int &count = rule.crossRetry ? m_sessionCounts[rule.id] : m_roundCounts[rule.id];
-        ++count;
-        if (count < rule.threshold || m_uiCooldown > 0.0) {
-            continue;
-        }
-
-        candidates.append(&rule);
+bool EasterEggManager::request(int eggId)
+{
+    const EasterEggRule *rule = m_catalog.rule(eggId);
+    if (rule == nullptr || levelId() <= 0) {
+        return false;
     }
 
-    std::sort(candidates.begin(), candidates.end(),
-              [](const EasterEggRule *left, const EasterEggRule *right) {
-                  return left->id < right->id;
-              });
-    return candidates;
+    if (rule->crossRetry) {
+        if (m_sessionShown.value(m_levelId).contains(eggId)) {
+            return false;
+        }
+    } else if (m_roundShown.contains(eggId)) {
+        return false;
+    }
+
+    if (uiCooldown() > 0.0) {
+        return false;
+    }
+
+    if (rule->crossRetry) {
+        m_sessionShown[m_levelId].insert(eggId);
+    } else {
+        m_roundShown.insert(eggId);
+    }
+    m_lastShownMs = QDateTime::currentMSecsSinceEpoch();
+    return true;
+}
+
+bool EasterEggManager::request(int eggId, const QString &text)
+{
+    Q_UNUSED(text);
+    return request(eggId);
 }
 
 void EasterEggManager::recordShown(int eggId)
@@ -65,20 +71,32 @@ void EasterEggManager::recordShown(int eggId)
     if (rule == nullptr) {
         return;
     }
-
     if (rule->crossRetry) {
-        m_sessionShown.insert(eggId);
+        m_sessionShown[m_levelId].insert(eggId);
     } else {
         m_roundShown.insert(eggId);
     }
-    m_uiCooldown = 8.0;
+    m_lastShownMs = QDateTime::currentMSecsSinceEpoch();
 }
 
-void EasterEggManager::update(qreal dt)
+int EasterEggManager::noteManualPause(int levelId)
 {
-    if (dt > 0.0) {
-        m_uiCooldown = qMax(0.0, m_uiCooldown - dt);
-    }
+    return ++m_pauseCounts[levelId];
+}
+
+int EasterEggManager::noteRetry(int levelId)
+{
+    return ++m_retryCounts[levelId];
+}
+
+int EasterEggManager::pauseCount(int levelId) const
+{
+    return m_pauseCounts.value(levelId, 0);
+}
+
+int EasterEggManager::retryCount(int levelId) const
+{
+    return m_retryCounts.value(levelId, 0);
 }
 
 int EasterEggManager::selectCandidate(const QVector<const EasterEggRule *> &candidates)
@@ -86,7 +104,6 @@ int EasterEggManager::selectCandidate(const QVector<const EasterEggRule *> &cand
     if (candidates.isEmpty()) {
         return -1;
     }
-
     bool hasTen = false;
     bool hasEleven = false;
     int lowestId = candidates.first()->id;
@@ -116,19 +133,9 @@ bool EasterEggManager::isRoundActive() const
     return m_roundActive;
 }
 
-qreal EasterEggManager::uiCooldown() const
+qint64 EasterEggManager::lastShownMs() const
 {
-    return m_uiCooldown;
-}
-
-int EasterEggManager::roundCount(int eggId) const
-{
-    return m_roundCounts.value(eggId, 0);
-}
-
-int EasterEggManager::sessionCount(int eggId) const
-{
-    return m_sessionCounts.value(eggId, 0);
+    return m_lastShownMs;
 }
 
 bool EasterEggManager::isShown(int eggId) const
@@ -137,5 +144,13 @@ bool EasterEggManager::isShown(int eggId) const
     if (rule == nullptr) {
         return false;
     }
-    return rule->crossRetry ? m_sessionShown.contains(eggId) : m_roundShown.contains(eggId);
+    if (rule->crossRetry) {
+        return m_sessionShown.value(m_levelId).contains(eggId);
+    }
+    return m_roundShown.contains(eggId);
+}
+
+int EasterEggManager::roundShownCount() const
+{
+    return m_roundShown.size();
 }

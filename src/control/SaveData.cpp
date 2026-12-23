@@ -68,13 +68,9 @@ SaveResult SaveData::load(ISaveStorage *storage)
 
     const QJsonObject root = document.object();
 
-    int schema = 0;
-    if (!readInteger(root.value(QStringLiteral("schema_version")), schema)) {
-        m_lastError = QStringLiteral("存档缺少有效的 schema_version");
-        m_writeBlocked = true;
-        storage->quarantineCorruptFile();
-        return SaveResult::Corrupt;
-    }
+    // 版本字段用于判断兼容性；缺失或类型异常按默认版本 1 处理。
+    int schema = kSchemaVersion;
+    readInteger(root.value(QStringLiteral("schema_version")), schema);
     if (schema != kSchemaVersion) {
         m_lastError = QStringLiteral("存档版本不兼容：%1").arg(schema);
         m_writeBlocked = true;
@@ -82,49 +78,56 @@ SaveResult SaveData::load(ISaveStorage *storage)
         return SaveResult::Incompatible;
     }
 
-    int unlockedLevel = 0;
-    if (!readInteger(root.value(QStringLiteral("unlocked_level")), unlockedLevel)
-        || unlockedLevel < 1 || unlockedLevel > 3) {
-        m_lastError = QStringLiteral("存档中的 unlocked_level 无效");
-        m_writeBlocked = true;
-        storage->quarantineCorruptFile();
-        return SaveResult::Corrupt;
-    }
-
-    const QJsonValue scoresValue = root.value(QStringLiteral("best_scores"));
-    if (!scoresValue.isArray() || scoresValue.toArray().size() != 3) {
-        m_lastError = QStringLiteral("存档中的 best_scores 必须包含三个分数");
-        m_writeBlocked = true;
-        storage->quarantineCorruptFile();
-        return SaveResult::Corrupt;
+    // DR-03：单个字段缺失、类型或范围异常时只回退该字段默认值，不覆盖原文件。
+    int unlockedLevel = 1;
+    int parsedUnlocked = 0;
+    if (readInteger(root.value(QStringLiteral("unlocked_level")), parsedUnlocked)
+        && parsedUnlocked >= 1 && parsedUnlocked <= 3) {
+        unlockedLevel = parsedUnlocked;
     }
 
     std::array<int, 3> bestScores = {0, 0, 0};
-    const QJsonArray scoresArray = scoresValue.toArray();
-    for (int i = 0; i < 3; ++i) {
-        int score = 0;
-        if (!readInteger(scoresArray.at(i), score) || !isValidScoreValue(score)) {
-            m_lastError = QStringLiteral("存档中的最高分超出有效范围");
-            m_writeBlocked = true;
-            storage->quarantineCorruptFile();
-            return SaveResult::Corrupt;
+    const QJsonValue scoresValue = root.value(QStringLiteral("best_scores"));
+    if (scoresValue.isArray() && scoresValue.toArray().size() == 3) {
+        const QJsonArray scoresArray = scoresValue.toArray();
+        std::array<int, 3> parsedScores = {0, 0, 0};
+        bool scoresValid = true;
+        for (int i = 0; i < 3; ++i) {
+            int score = 0;
+            if (!readInteger(scoresArray.at(i), score) || !isValidScoreValue(score)) {
+                scoresValid = false;
+                break;
+            }
+            parsedScores[static_cast<std::size_t>(i)] = score;
         }
-        bestScores[static_cast<std::size_t>(i)] = score;
+        if (scoresValid) {
+            bestScores = parsedScores;
+        }
     }
 
+    bool soundEnabled = true;
     const QJsonValue soundValue = root.value(QStringLiteral("sound_enabled"));
-    if (!soundValue.isBool()) {
-        m_lastError = QStringLiteral("存档中的 sound_enabled 不是布尔值");
-        m_writeBlocked = true;
-        storage->quarantineCorruptFile();
-        return SaveResult::Corrupt;
+    if (soundValue.isBool()) {
+        soundEnabled = soundValue.toBool();
     }
 
-    m_schemaVersion = schema;
+    // 一致性校正：最高有成绩的已完成关之后的一关应处于解锁范围（上限 3）。
+    int highestCompleted = 0;
+    for (int i = 0; i < 3; ++i) {
+        if (bestScores[static_cast<std::size_t>(i)] > 0) {
+            highestCompleted = i + 1;
+        }
+    }
+    if (highestCompleted > 0) {
+        unlockedLevel = qMax(unlockedLevel, qMin(3, highestCompleted + 1));
+    }
+
+    m_schemaVersion = kSchemaVersion;
     m_unlockedLevel = unlockedLevel;
     m_bestScores = bestScores;
-    m_soundEnabled = soundValue.toBool();
+    m_soundEnabled = soundEnabled;
     m_writeBlocked = false;
+    m_lastError.clear();
     return SaveResult::Normal;
 }
 

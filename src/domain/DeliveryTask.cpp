@@ -110,6 +110,9 @@ bool DeliveryTask::recoverLetter(const QString &id)
     if (candidate == nullptr || candidate->state() != LetterState::Landed) {
         return false;
     }
+    if (carriedCount() >= GameConstants::MaxLetters) {
+        return false;
+    }
     if (!candidate->recover()) {
         return false;
     }

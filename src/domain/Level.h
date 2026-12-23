@@ -26,7 +26,13 @@ public:
 
     int levelId() const;
     QString name() const;
+    QString subtitle() const;
+    QString description() const;
     QSizeF worldSize() const;
+    qreal groundY() const;
+    void setSubtitle(const QString &subtitle);
+    void setDescription(const QString &description);
+    void setGroundY(qreal groundY);
     qreal worldWidth() const;
     qreal worldHeight() const;
     QRectF postOfficeArea() const;
@@ -52,7 +58,10 @@ public:
 private:
     int m_levelId = 1;
     QString m_name;
+    QString m_subtitle;
+    QString m_description;
     QSizeF m_worldSize;
+    qreal m_groundY = 0.0;
     QRectF m_postOfficeArea;
     QPointF m_birdStart;
     std::vector<std::unique_ptr<Mailbox>> m_mailboxes;

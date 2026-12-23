@@ -61,6 +61,7 @@ private slots:
     void loadoutRequiresASelection();
     void helpFromMenuAndPauseReturns();
     void allUnlockedLevelsLoadFromMenu();
+    void allLevelsRunningPreview();
     void easterEggBubbleAppearsAndExpires();
 };
 
@@ -270,6 +271,41 @@ void GameUiTest::allUnlockedLevelsLoadFromMenu()
     saveScreenshot(game, QStringLiteral("09-level3-loadout.png"));
 }
 
+void GameUiTest::allLevelsRunningPreview()
+{
+    GameHarness harness(3, std::array<int, 3>{420, 0, 0}, false);
+    Game &game = harness.game();
+    game.show();
+    QTest::qWait(120);
+
+    for (int levelId = 1; levelId <= 3; ++levelId) {
+        QPushButton *levelButton = findLevelButton(game, levelId);
+        QVERIFY(levelButton != nullptr);
+        QVERIFY(levelButton->isEnabled());
+        levelButton->click();
+        QTRY_VERIFY_WITH_TIMEOUT(game.state() == GameState::Loadout, 1000);
+
+        const QList<QCheckBox *> checks = findVisibleLoadChecks(game);
+        QVERIFY(!checks.isEmpty());
+        checks.at(0)->setChecked(true);
+
+        QPushButton *goButton = findVisibleButton(game, QStringLiteral("出发"));
+        QVERIFY(goButton != nullptr);
+        QVERIFY(goButton->isEnabled());
+        goButton->click();
+        QTRY_VERIFY_WITH_TIMEOUT(game.state() == GameState::Running, 1000);
+        QTest::qWait(350);
+        saveScreenshot(game, QStringLiteral("15-level%1-running.png").arg(levelId));
+
+        QTest::keyClick(&game, Qt::Key_Escape);
+        QTRY_VERIFY_WITH_TIMEOUT(game.state() == GameState::Paused, 1000);
+        QPushButton *backButton = findVisibleButton(game, QStringLiteral("返回主菜单"));
+        QVERIFY(backButton != nullptr);
+        backButton->click();
+        QTRY_VERIFY_WITH_TIMEOUT(game.state() == GameState::MainMenu, 1000);
+    }
+}
+
 void GameUiTest::easterEggBubbleAppearsAndExpires()
 {
     GameHarness harness;
@@ -282,11 +318,18 @@ void GameUiTest::easterEggBubbleAppearsAndExpires()
     levelButton->click();
     QTRY_VERIFY_WITH_TIMEOUT(game.state() == GameState::Loadout, 1000);
 
+    // Official EG-05: the loadout selection goes from >= 1 back to zero.
+    const QList<QCheckBox *> checks = findVisibleLoadChecks(game);
+    QCOMPARE(checks.size(), 3);
+    checks.at(0)->setChecked(true);
+    QTest::qWait(100);
+    checks.at(0)->setChecked(false);
+
     QLabel *bubble = game.findChild<QLabel *>(QStringLiteral("easterBubble"));
     QVERIFY(bubble != nullptr);
-    QTRY_VERIFY_WITH_TIMEOUT(bubble->isVisible(), 1000);
-    QCOMPARE(bubble->property("eggCode").toString(), QStringLiteral("EG-01"));
-    QVERIFY(!bubble->text().isEmpty());
+    QTRY_VERIFY_WITH_TIMEOUT(bubble->isVisible(), 1500);
+    QCOMPARE(bubble->property("eggCode").toString(), QStringLiteral("EG-05"));
+    QCOMPARE(bubble->text(), QStringLiteral("信一封不带，你是准备出去兜风？"));
     saveScreenshot(game, QStringLiteral("10-easter-bubble.png"));
 
     QTRY_VERIFY_WITH_TIMEOUT(!bubble->isVisible(), 3000);

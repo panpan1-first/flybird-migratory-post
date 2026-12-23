@@ -18,6 +18,7 @@ bool Bird::flap()
     }
     m_velocity.setY(m_flapStrength);
     m_flapCooldown = GameConstants::BirdFlapCooldown;
+    m_grounded = false;
     return true;
 }
 
@@ -28,6 +29,7 @@ void Bird::updatePosition(qreal dt)
     }
 
     m_flapCooldown = qMax(0.0, m_flapCooldown - dt);
+    m_grounded = false;
     m_velocity.setX(m_horizontalSpeed * m_horizontalInput);
     m_velocity.setY(m_velocity.y() + m_gravity * dt);
     if (m_velocity.y() > m_maxFallSpeed) {
@@ -45,6 +47,7 @@ void Bird::reset(const QPointF &position)
     m_flapCooldown = 0.0;
     m_direction = 1;
     m_horizontalInput = 0;
+    m_grounded = false;
     applyLoad(0);
 }
 
@@ -112,10 +115,12 @@ void Bird::standOn(qreal topY)
 {
     m_position.setY(topY - GameConstants::BirdCollisionHeight / 2.0);
     m_velocity.setY(0.0);
+    m_grounded = true;
 }
 
 void Bird::resolvePenetration(const QRectF &obstacleBounds, ContactSide side)
 {
+    m_grounded = false;
     switch (side) {
     case ContactSide::Top:
         m_position.setY(obstacleBounds.top() - GameConstants::BirdCollisionHeight / 2.0);
@@ -142,12 +147,14 @@ void Bird::clampTop(qreal worldTop)
 {
     m_position.setY(worldTop + GameConstants::BirdCollisionHeight / 2.0);
     m_velocity.setY(0.0);
+    m_grounded = false;
 }
 
 void Bird::clampBottom(qreal worldBottom)
 {
     m_position.setY(worldBottom - GameConstants::BirdCollisionHeight / 2.0);
     m_velocity.setY(0.0);
+    m_grounded = true;
 }
 
 void Bird::clampHorizontally(qreal worldWidth)
@@ -208,4 +215,9 @@ int Bird::direction() const
 int Bird::horizontalInput() const
 {
     return m_horizontalInput;
+}
+
+bool Bird::grounded() const
+{
+    return m_grounded;
 }

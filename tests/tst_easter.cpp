@@ -7,14 +7,14 @@ class EasterEggTest : public QObject
     Q_OBJECT
 
 private slots:
-    void catalogContainsEighteenProvisionalRules();
-    void thresholdsAndCrossRetryCounters();
-    void newRoundResetsSessionCounters();
-    void cooldownBlocksAndExpires();
+    void catalogContainsOfficialRules();
+    void roundAndSessionScopes();
+    void requestCooldownBlocksAndExpires();
+    void sessionCountersPersistAcrossRounds();
     void candidatePriorityPrefersElevenOverTen();
 };
 
-void EasterEggTest::catalogContainsEighteenProvisionalRules()
+void EasterEggTest::catalogContainsOfficialRules()
 {
     EasterEggManager eggs;
     QCOMPARE(eggs.catalog().count(), 18);
@@ -25,103 +25,84 @@ void EasterEggTest::catalogContainsEighteenProvisionalRules()
         QVERIFY(!ids.contains(rule.id));
         ids.insert(rule.id);
         QCOMPARE(rule.code, QStringLiteral("EG-%1").arg(rule.id, 2, 10, QLatin1Char('0')));
-        QVERIFY(rule.threshold >= 1);
         QVERIFY(!rule.line.isEmpty());
         QVERIFY(!rule.audioId.isEmpty());
     }
     QCOMPARE(ids.size(), 18);
 
-    const EasterEggRule *retryRule = eggs.catalog().rule(15);
-    const EasterEggRule *loadoutRule = eggs.catalog().rule(16);
-    QVERIFY(retryRule != nullptr);
-    QVERIFY(loadoutRule != nullptr);
-    QVERIFY(retryRule->crossRetry);
-    QVERIFY(loadoutRule->crossRetry);
-    QVERIFY(!eggs.catalog().byEvent(GameEvent::EnterLevel).isEmpty());
+    QCOMPARE(eggs.catalog().rule(1)->line, QStringLiteral("空气快递，包邮到家。"));
+    QCOMPARE(eggs.catalog().rule(3)->line, QStringLiteral("上一阵风还没下班呢。"));
+    QCOMPARE(eggs.catalog().rule(5)->line, QStringLiteral("信一封不带，你是准备出去兜风？"));
+    QCOMPARE(eggs.catalog().rule(10)->line, QStringLiteral("这封写着 %1，我可不敢拆。"));
+    QCOMPARE(eggs.catalog().rule(15)->line, QStringLiteral("又到茶歇时间了？"));
+    QCOMPARE(eggs.catalog().rule(18)->line, QStringLiteral("邮袋空了，今天的任务圆满了。"));
+    QVERIFY(eggs.catalog().rule(15)->crossRetry);
+    QVERIFY(eggs.catalog().rule(16)->crossRetry);
+    QVERIFY(!eggs.catalog().rule(1)->crossRetry);
 }
 
-void EasterEggTest::thresholdsAndCrossRetryCounters()
+void EasterEggTest::roundAndSessionScopes()
 {
     EasterEggManager eggs;
-    EventContext context;
-    context.levelId = 1;
-    context.event = GameEvent::OpenLoadout;
-
     eggs.startRound(1, false);
-    QVERIFY(eggs.evaluate(GameEvent::OpenLoadout, context).isEmpty());
-    const QVector<const EasterEggRule *> candidates = eggs.evaluate(GameEvent::OpenLoadout, context);
-    QCOMPARE(candidates.size(), 1);
-    QCOMPARE(candidates.first()->id, 2);
-    QCOMPARE(eggs.sessionCount(16), 2);
-
-    eggs.recordShown(2);
-    QVERIFY(eggs.isShown(2));
-    eggs.update(8.0);
-
-    eggs.startRound(1, true);
-    QCOMPARE(eggs.roundCount(2), 0);
-    QCOMPARE(eggs.sessionCount(16), 2);
-
-    const QVector<const EasterEggRule *> thirdLoadout = eggs.evaluate(GameEvent::OpenLoadout, context);
-    QCOMPARE(thirdLoadout.size(), 1);
-    QCOMPARE(thirdLoadout.first()->id, 16);
-    QCOMPARE(eggs.roundCount(2), 1);
-    QCOMPARE(eggs.sessionCount(16), 3);
-}
-
-void EasterEggTest::newRoundResetsSessionCounters()
-{
-    EasterEggManager eggs;
-    EventContext context;
-    context.levelId = 1;
-    context.event = GameEvent::OpenLoadout;
-
-    eggs.startRound(1, false);
-    eggs.evaluate(GameEvent::OpenLoadout, context);
-    eggs.evaluate(GameEvent::OpenLoadout, context);
-    QCOMPARE(eggs.sessionCount(16), 2);
-
-    eggs.startRound(1, false);
-    QCOMPARE(eggs.sessionCount(16), 0);
-    QCOMPARE(eggs.roundCount(16), 0);
-
-    eggs.startRound(2, false);
-    QCOMPARE(eggs.levelId(), 2);
-    QCOMPARE(eggs.sessionCount(16), 0);
-}
-
-void EasterEggTest::cooldownBlocksAndExpires()
-{
-    EasterEggManager eggs;
-    EventContext context;
-    context.levelId = 1;
-    context.event = GameEvent::EnterLevel;
-
-    eggs.startRound(1, false);
-    const QVector<const EasterEggRule *> first = eggs.evaluate(GameEvent::EnterLevel, context);
-    QVERIFY(!first.isEmpty());
-    QCOMPARE(first.first()->id, 1);
     eggs.recordShown(1);
-    QVERIFY(eggs.uiCooldown() > 0.0);
+    eggs.recordShown(15);
+    QVERIFY(eggs.isShown(1));
+    QVERIFY(eggs.isShown(15));
 
-    // The display cooldown is global: switching levels must not clear it.
+    // A retry starts a new challenge round: per-round eggs are available
+    // again, while EG-15/16 remember their session scope.
+    eggs.startRound(1, true);
+    QVERIFY(!eggs.isShown(1));
+    QVERIFY(eggs.isShown(15));
+
+    // Session eggs are tracked per level, not globally.
     eggs.startRound(2, false);
-    QVERIFY(eggs.uiCooldown() > 0.0);
+    QVERIFY(!eggs.isShown(15));
+    QVERIFY(!eggs.isShown(16));
+}
+
+void EasterEggTest::requestCooldownBlocksAndExpires()
+{
+    EasterEggManager eggs;
     eggs.startRound(1, false);
+
+    QVERIFY(eggs.request(2));
+    QVERIFY(eggs.isShown(2));
     QVERIFY(eggs.uiCooldown() > 0.0);
 
-    eggs.update(3.0);
+    // The display interval is global and real-time. A blocked egg is neither
+    // queued nor marked as shown.
+    QVERIFY(!eggs.request(3));
+    QVERIFY(!eggs.isShown(3));
+    eggs.startRound(1, true);
     QVERIFY(eggs.uiCooldown() > 0.0);
+
+    QTRY_VERIFY_WITH_TIMEOUT(eggs.uiCooldown() == 0.0, 5000);
+    QVERIFY(eggs.request(3));
+    QVERIFY(eggs.isShown(3));
+}
+
+void EasterEggTest::sessionCountersPersistAcrossRounds()
+{
+    EasterEggManager eggs;
+    for (int i = 1; i <= 5; ++i) {
+        QCOMPARE(eggs.noteManualPause(1), i);
+        QCOMPARE(eggs.noteRetry(1), i);
+    }
+    QCOMPARE(eggs.pauseCount(1), 5);
+    QCOMPARE(eggs.retryCount(1), 5);
 
     eggs.startRound(1, true);
-    QVERIFY(eggs.evaluate(GameEvent::EnterLevel, context).isEmpty());
-    QVERIFY(!eggs.isShown(1));
+    QCOMPARE(eggs.pauseCount(1), 5);
+    QCOMPARE(eggs.retryCount(1), 5);
 
-    eggs.update(5.1);
-    QCOMPARE(eggs.uiCooldown(), 0.0);
-    const QVector<const EasterEggRule *> afterCooldown = eggs.evaluate(GameEvent::EnterLevel, context);
-    QVERIFY(!afterCooldown.isEmpty());
-    QCOMPARE(afterCooldown.first()->id, 1);
+    eggs.startRound(2, false);
+    QCOMPARE(eggs.pauseCount(2), 0);
+    QCOMPARE(eggs.retryCount(2), 0);
+
+    QCOMPARE(eggs.noteManualPause(2), 1);
+    QCOMPARE(eggs.pauseCount(1), 5);
 }
 
 void EasterEggTest::candidatePriorityPrefersElevenOverTen()

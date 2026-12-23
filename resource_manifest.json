@@ -14,8 +14,8 @@
       "hd_file": "assets_hd/bird/bird_idle.png",
       "module": "Bird",
       "logical_size": [
-        32,
-        24
+        96,
+        72
       ],
       "collision_size": [
         24,
@@ -32,8 +32,8 @@
       "hd_file": "assets_hd/bird/bird_flap_up.png",
       "module": "Bird",
       "logical_size": [
-        32,
-        24
+        96,
+        72
       ],
       "collision_size": [
         24,
@@ -50,8 +50,8 @@
       "hd_file": "assets_hd/bird/bird_flap_down.png",
       "module": "Bird",
       "logical_size": [
-        32,
-        24
+        96,
+        72
       ],
       "collision_size": [
         24,
@@ -68,8 +68,8 @@
       "hd_file": "assets_hd/bird/bird_glide.png",
       "module": "Bird",
       "logical_size": [
-        32,
-        24
+        96,
+        72
       ],
       "collision_size": [
         24,
@@ -86,8 +86,8 @@
       "hd_file": "assets_hd/bird/bird_wind_glow.png",
       "module": "Bird",
       "logical_size": [
-        32,
-        24
+        96,
+        72
       ],
       "collision_size": null,
       "anchor": "center",
@@ -101,8 +101,8 @@
       "hd_file": "assets_hd/letter/letter_a.png",
       "module": "Letter",
       "logical_size": [
-        20,
-        14
+        44,
+        36
       ],
       "collision_size": [
         20,
@@ -119,8 +119,8 @@
       "hd_file": "assets_hd/letter/letter_b.png",
       "module": "Letter",
       "logical_size": [
-        20,
-        14
+        44,
+        36
       ],
       "collision_size": [
         20,
@@ -137,8 +137,8 @@
       "hd_file": "assets_hd/letter/letter_c.png",
       "module": "Letter",
       "logical_size": [
-        20,
-        14
+        44,
+        36
       ],
       "collision_size": [
         20,
@@ -155,14 +155,14 @@
       "hd_file": "assets_hd/mailbox/mailbox_a_empty.png",
       "module": "Mailbox",
       "logical_size": [
-        48,
-        36
+        88,
+        124
       ],
       "collision_size": [
         48,
         36
       ],
-      "anchor": "center",
+      "anchor": "bottom_center",
       "required": true,
       "note": "红邮筒A未收件"
     },
@@ -173,14 +173,14 @@
       "hd_file": "assets_hd/mailbox/mailbox_a_received.png",
       "module": "Mailbox",
       "logical_size": [
-        48,
-        36
+        88,
+        124
       ],
       "collision_size": [
         48,
         36
       ],
-      "anchor": "center",
+      "anchor": "bottom_center",
       "required": true,
       "note": "红邮筒A已收件"
     },
@@ -191,14 +191,14 @@
       "hd_file": "assets_hd/mailbox/mailbox_b_empty.png",
       "module": "Mailbox",
       "logical_size": [
-        48,
-        36
+        88,
+        124
       ],
       "collision_size": [
         48,
         36
       ],
-      "anchor": "center",
+      "anchor": "bottom_center",
       "required": true,
       "note": "蓝邮筒B未收件"
     },
@@ -209,14 +209,14 @@
       "hd_file": "assets_hd/mailbox/mailbox_b_received.png",
       "module": "Mailbox",
       "logical_size": [
-        48,
-        36
+        88,
+        124
       ],
       "collision_size": [
         48,
         36
       ],
-      "anchor": "center",
+      "anchor": "bottom_center",
       "required": true,
       "note": "蓝邮筒B已收件"
     },
@@ -227,14 +227,14 @@
       "hd_file": "assets_hd/mailbox/mailbox_c_empty.png",
       "module": "Mailbox",
       "logical_size": [
-        48,
-        36
+        88,
+        124
       ],
       "collision_size": [
         48,
         36
       ],
-      "anchor": "center",
+      "anchor": "bottom_center",
       "required": true,
       "note": "绿邮筒C未收件"
     },
@@ -245,14 +245,14 @@
       "hd_file": "assets_hd/mailbox/mailbox_c_received.png",
       "module": "Mailbox",
       "logical_size": [
-        48,
-        36
+        88,
+        124
       ],
       "collision_size": [
         48,
         36
       ],
-      "anchor": "center",
+      "anchor": "bottom_center",
       "required": true,
       "note": "绿邮筒C已收件"
     },

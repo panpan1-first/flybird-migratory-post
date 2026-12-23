@@ -31,7 +31,8 @@ void LevelTest::loadFirstLevel()
     QCOMPARE(level->levelId(), 1);
     QVERIFY(qAbs(level->worldWidth() - 3200.0) < 1e-6);
     QVERIFY(qAbs(level->worldHeight() - 1080.0) < 1e-6);
-    QVERIFY(level->name() == QStringLiteral("晨曦海滨"));
+    QVERIFY(level->name() == QStringLiteral("林间初投"));
+    QVERIFY(qAbs(level->groundY() - 1040.0) < 1e-6);
     QVERIFY(level->isPostOffice(level->birdStart()));
 
     QCOMPARE(static_cast<int>(level->mailboxes().size()), GameConstants::MaxLetters);
@@ -45,7 +46,7 @@ void LevelTest::loadFirstLevel()
     }
 
     QVERIFY(!level->obstacles().empty());
-    QVERIFY(level->recoveryPoint(QStringLiteral("rp1")).has_value());
+    QVERIFY(level->recoveryPoint(QStringLiteral("r1")).has_value());
     QVERIFY(level->windSources().size() >= 1);
     QVERIFY(level->windSources().size() <= 2);
     for (const auto &source : level->windSources()) {

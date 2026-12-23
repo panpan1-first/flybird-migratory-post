@@ -8,6 +8,7 @@ Level::Level(int levelId,
     : m_levelId(levelId)
     , m_name(name)
     , m_worldSize(worldSize)
+    , m_groundY(worldSize.height())
     , m_postOfficeArea(postOfficeArea)
     , m_birdStart(birdStart)
 {
@@ -23,9 +24,39 @@ QString Level::name() const
     return m_name;
 }
 
+QString Level::subtitle() const
+{
+    return m_subtitle;
+}
+
+QString Level::description() const
+{
+    return m_description;
+}
+
+void Level::setSubtitle(const QString &subtitle)
+{
+    m_subtitle = subtitle;
+}
+
+void Level::setDescription(const QString &description)
+{
+    m_description = description;
+}
+
 QSizeF Level::worldSize() const
 {
     return m_worldSize;
+}
+
+qreal Level::groundY() const
+{
+    return m_groundY;
+}
+
+void Level::setGroundY(qreal groundY)
+{
+    m_groundY = groundY;
 }
 
 qreal Level::worldWidth() const

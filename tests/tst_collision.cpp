@@ -39,11 +39,16 @@ void CollisionTest::mailboxContainsCrossingPaths()
     QVERIFY(mailbox.containsPath(QPointF(120.0, 0.0), QPointF(120.0, 300.0)));
     QVERIFY(!mailbox.containsPath(QPointF(0.0, 0.0), QPointF(50.0, 50.0)));
 
-    // The receive area is expanded by the letter's half-size (10 x 7).
-    QVERIFY(mailbox.containsPath(QPointF(0.0, 93.0), QPointF(200.0, 93.0)));
-    QVERIFY(!mailbox.containsPath(QPointF(0.0, 92.0), QPointF(200.0, 92.0)));
-    QVERIFY(mailbox.containsPath(QPointF(0.0, 143.0), QPointF(200.0, 143.0)));
-    QVERIFY(!mailbox.containsPath(QPointF(0.0, 144.0), QPointF(200.0, 144.0)));
+    // The 48x36 receive area is widened to cover the enlarged mailbox art and
+    // the letter's half-size (10 x 7). Delivery box: x 60..188, y -7..151.
+    QVERIFY(mailbox.containsPath(QPointF(0.0, -7.0), QPointF(200.0, -7.0)));
+    QVERIFY(!mailbox.containsPath(QPointF(0.0, -8.0), QPointF(200.0, -8.0)));
+    QVERIFY(mailbox.containsPath(QPointF(0.0, 151.0), QPointF(200.0, 151.0)));
+    QVERIFY(!mailbox.containsPath(QPointF(0.0, 152.0), QPointF(200.0, 152.0)));
+    QVERIFY(mailbox.containsPath(QPointF(60.0, 200.0), QPointF(60.0, 0.0)));
+    QVERIFY(!mailbox.containsPath(QPointF(59.0, 200.0), QPointF(59.0, 0.0)));
+    QVERIFY(mailbox.containsPath(QPointF(188.0, 200.0), QPointF(188.0, 0.0)));
+    QVERIFY(!mailbox.containsPath(QPointF(189.0, 200.0), QPointF(189.0, 0.0)));
 }
 
 void CollisionTest::mailboxReceivesOnce()

@@ -40,9 +40,12 @@ constexpr qreal kBirdHalfWidth = GameConstants::BirdCollisionWidth / 2.0;
 constexpr qreal kBirdHalfHeight = GameConstants::BirdCollisionHeight / 2.0;
 }
 
-Game::Game(QWidget *parent, const QString &savePath)
+Game::Game(QWidget *parent,
+           const QString &savePath,
+           const QStringList &additionalResourcePaths)
     : QGraphicsView(parent)
     , m_storage(savePath)
+    , m_additionalResourcePaths(additionalResourcePaths)
 {
     setWindowTitle(QStringLiteral("候鸟邮局"));
     setMinimumSize(960, 540);
@@ -69,6 +72,13 @@ Game::Game(QWidget *parent, const QString &savePath)
     setResizeAnchor(QGraphicsView::AnchorViewCenter);
 
     preloadResources();
+    // SRS V1.1 NFR-04: a missing required image is a readable startup error,
+    // not a silently downgraded/failed session. main() displays this and exits.
+    if (!m_resources.missingKeys().isEmpty()) {
+        m_startupError = QStringLiteral("必要图像资源加载失败，游戏无法启动：\n%1")
+                             .arg(m_resources.missingKeys().join(QStringLiteral("\n")));
+        return;
+    }
     setWindowIcon(QIcon(m_resources.pixmap(QStringLiteral(":/assets/bird/bird_idle.png"))));
 
     const SaveResult saveResult = m_saveData.load(&m_storage);
@@ -146,6 +156,11 @@ GameState Game::state() const
     return m_state;
 }
 
+QString Game::startupError() const
+{
+    return m_startupError;
+}
+
 void Game::preloadResources()
 {
     const QStringList paths = {
@@ -182,7 +197,9 @@ void Game::preloadResources()
         QStringLiteral(":/assets/wind/wind_source_cooldown.png"),
     };
 
-    m_resources.preload(paths);
+    QStringList allPaths = paths;
+    allPaths.append(m_additionalResourcePaths);
+    m_resources.preload(allPaths);
     if (!m_resources.missingKeys().isEmpty()) {
         qWarning() << "FlyBird missing resources:" << m_resources.missingKeys();
     }

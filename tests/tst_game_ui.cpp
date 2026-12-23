@@ -5,6 +5,9 @@
 #include <QFocusEvent>
 #include <QLabel>
 #include <QPushButton>
+#include <QStringList>
+#include <QTemporaryDir>
+#include <QWidget>
 #include <QtTest>
 
 #include "game_test_harness.h"
@@ -63,6 +66,7 @@ private slots:
     void allUnlockedLevelsLoadFromMenu();
     void allLevelsRunningPreview();
     void easterEggBubbleAppearsAndExpires();
+    void missingRequiredResourceProducesStartupError();
 };
 
 void GameUiTest::menuLoadoutRunningPauseRetryFlow()
@@ -333,6 +337,22 @@ void GameUiTest::easterEggBubbleAppearsAndExpires()
     saveScreenshot(game, QStringLiteral("10-easter-bubble.png"));
 
     QTRY_VERIFY_WITH_TIMEOUT(!bubble->isVisible(), 3000);
+}
+
+void GameUiTest::missingRequiredResourceProducesStartupError()
+{
+    QTemporaryDir temporaryDirectory;
+    QVERIFY(temporaryDirectory.isValid());
+    const QString missing = QStringLiteral(":/assets/tests/definitely_missing.png");
+
+    Game game(nullptr, temporaryDirectory.filePath(QStringLiteral("save.json")),
+              QStringList{missing});
+
+    QVERIFY(!game.startupError().isEmpty());
+    QVERIFY(game.startupError().contains(QStringLiteral("必要图像资源加载失败")));
+    QVERIFY(game.startupError().contains(missing));
+    // The main window must not be built when a required image is unavailable.
+    QVERIFY(game.findChild<QWidget *>(QStringLiteral("gameOverlay")) == nullptr);
 }
 
 QTEST_MAIN(GameUiTest)

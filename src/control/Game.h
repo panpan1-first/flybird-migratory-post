@@ -41,10 +41,13 @@ class Game : public QGraphicsView
     Q_OBJECT
 
 public:
-    explicit Game(QWidget *parent = nullptr, const QString &savePath = QString());
+    explicit Game(QWidget *parent = nullptr,
+                  const QString &savePath = QString(),
+                  const QStringList &additionalResourcePaths = QStringList());
     ~Game() override;
 
     GameState state() const;
+    QString startupError() const;
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;
@@ -169,6 +172,8 @@ private:
     bool m_pauseTeaVisible = false;
     qint64 m_recoveryArrowUntilMs = 0;
     QPointF m_recoveryArrowPoint;
+    QStringList m_additionalResourcePaths;
+    QString m_startupError;
 };
 
 #endif // GAME_H
